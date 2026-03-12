@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ME ON GAME TOURNAMENTS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #ff4655;
+            --bg-dark: #0f1923;
+            --card-bg: #1f2933;
+            --text-light: #ece8e1;
+            --accent-gold: #ffb400;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* LOGO SECTION */
+        .brand-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-circle {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-red);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--bg-dark);
+            box-shadow: 0 0 20px rgba(255, 70, 85, 0.4);
+            margin-bottom: 15px;
+            border: 4px solid var(--text-light);
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-align: center;
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        #countdown {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--accent-gold);
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+            text-align: center;
+            background: rgba(255, 180, 0, 0.1);
+            padding: 8px 20px;
+            border-radius: 50px;
+            border: 1px solid var(--accent-gold);
+            letter-spacing: 1px;
+        }
+
+        .schedule-container {
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .match-card {
+            background: var(--card-bg);
+            margin-bottom: 15px;
+            padding: 20px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid #4CAF50;
+            transition: 0.3s;
+        }
+
+        .match-card.past-due {
+            border-left: 5px solid var(--primary-red);
+            opacity: 0.7;
+        }
+
+        .date-box {
+            font-size: 0.85rem;
+            min-width: 140px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.6rem;
+            font-weight: bold;
+            width: fit-content;
+            text-transform: uppercase;
+        }
+
+        .status-past { background: var(--primary-red); color: white; }
+        .status-upcoming { background: #4CAF50; color: white; }
+
+        .teams-display {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            flex-grow: 1;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .vs {
+            color: var(--primary-red);
+            margin: 0 10px;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .rules-box {
+            margin-top: 50px;
+            padding: 25px;
+            border: 1px solid rgba(236, 232, 225, 0.2);
+            max-width: 600px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .rules-box h2 {
+            font-family: 'Orbitron', sans-serif;
+            margin-top: 0;
+            font-size: 1rem;
+            color: var(--primary-red);
+            text-transform: uppercase;
+        }
+
+        ol { padding-left: 20px; color: #a0a0a0; }
+        li { margin-bottom: 10px; line-height: 1.5; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <div class="brand-header">
+        <div class="logo-circle">MG</div>
+        <h1>ME ON GAME</h1>
+    </div>
+
+    <div id="countdown">CALCULATING START TIME...</div>
+
+    <div class="schedule-container" id="schedule"></div>
+
+    <div class="rules-box">
+        <h2>Tournament Rules</h2>
+        <ol>
+            <li>Players decide whether to use a Smart Assist or no.</li>
+            <li>Immediately after playing, players should post results.</li>
+            <li>Matches must be played on the scheduled date.</li>
+        </ol>
+    </div>
+
+    <script>
+        const teams = ["Adamz", "Edrine", "Elvis", "Cyber R", "Rhamim", "Panic Bruce", "Gun", "Happi Yoo"];
+        const startDate = new Date('2026-03-13T09:00:00'); 
+        const scheduleDiv = document.getElementById('schedule');
+
+        function updateCountdown() {
+            const now = new Date();
+            const diff = startDate - now;
+            const el = document.getElementById('countdown');
+
+            if (diff > 0) {
+                const hours = Math.floor(diff / (1000 * 60 * 60));
+                const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const secs = Math.floor((diff % (1000 * 60)) / 1000);
+                el.innerHTML = `STARTS IN: ${hours}H ${mins}M ${secs}S`;
+            } else {
+                el.innerHTML = "• TOURNAMENT LIVE •";
+                el.style.color = "#ff4655";
+                el.style.borderColor = "#ff4655";
+            }
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        function generateSchedule(teams) {
+            let matches = [];
+            let pool = [...teams];
+            const rounds = pool.length - 1;
+            const matchesPerRound = pool.length / 2;
+
+            for (let i = 0; i < rounds; i++) {
+                for (let j = 0; j < matchesPerRound; j++) {
+                    matches.push({ home: pool[j], away: pool[pool.length - 1 - j] });
+                }
+                pool.splice(1, 0, pool.pop());
+            }
+            return matches;
+        }
+
+        const allMatches = generateSchedule(teams);
+        const today = new Date();
+        today.setHours(0,0,0,0);
+
+        allMatches.forEach((match, index) => {
+            const matchDay = new Date(startDate);
+            const dayOffset = Math.floor(index / (teams.length / 2));
+            matchDay.setDate(startDate.getDate() + dayOffset);
+            matchDay.setHours(0,0,0,0);
+
+            const isPast = matchDay < today;
+            const dateString = matchDay.toLocaleDateString('en-GB', { day: 'numeric', month: 'SHORT' });
+
+            const card = document.createElement('div');
+            card.className = `match-card ${isPast ? 'past-due' : ''}`;
+            card.innerHTML = `
+                <div class="date-box">
+                    <span style="font-weight:bold">${dateString}</span>
+                    <span class="status-badge ${isPast ? 'status-past' : 'status-upcoming'}">
+                        ${isPast ? 'Closed' : 'Upcoming'}
+                    </span>
+                </div>
+                <div class="teams-display">
+                    ${match.home} <span class="vs">VS</span> ${match.away}
+                </div>
+            `;
+            scheduleDiv.appendChild(card);
+        });
+    </script>
+</body>
+</html>
